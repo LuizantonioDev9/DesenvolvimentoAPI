@@ -52,9 +52,22 @@ public class TarefaController {
         return ResponseEntity.ok(lista);
     }
 
-    @DeleteMapping("{id}")
-    public ResponseEntity<Void> remover(@PathVariable Integer id) {
-        Optional<Tarefa> tarefaOptional = service.obterPorId(id);
+//    @DeleteMapping("{id}")
+//    public ResponseEntity<Void> remover(@PathVariable Integer id) {
+//        Optional<Tarefa> tarefaOptional = service.obterPorId(id);
+//
+//        if(tarefaOptional.isEmpty()) {
+//            return ResponseEntity.notFound().build();
+//        }
+//
+//        service.delete(tarefaOptional.get());
+//
+//        return ResponseEntity.noContent().build();
+//    }
+
+    @DeleteMapping("{responsavel}")
+    public ResponseEntity<Void> remover(@PathVariable String responsavel) {
+        Optional<Tarefa> tarefaOptional = service.obterPorResponsavel(responsavel);
 
         if(tarefaOptional.isEmpty()) {
             return ResponseEntity.notFound().build();
